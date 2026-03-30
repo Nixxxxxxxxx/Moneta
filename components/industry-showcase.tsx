@@ -11,12 +11,12 @@ type IndustryShowcaseProps = {
 export function IndustryShowcase({ tabs }: IndustryShowcaseProps) {
   const [activeTab, setActiveTab] = useState(tabs[0]?.id ?? "");
 
-  const currentTab = useMemo(
+  const active = useMemo(
     () => tabs.find((tab) => tab.id === activeTab) ?? tabs[0],
     [activeTab, tabs],
   );
 
-  if (!currentTab) {
+  if (!active) {
     return null;
   }
 
@@ -24,29 +24,31 @@ export function IndustryShowcase({ tabs }: IndustryShowcaseProps) {
     <div>
       <div
         role="tablist"
-        aria-label="Сценарии Монеты"
-        className="hide-scrollbar flex gap-6 overflow-x-auto border-b border-stroke pb-1"
+        aria-label="Категории отраслей"
+        className="relative flex gap-10 border-b border-black/8"
       >
         {tabs.map((tab) => {
-          const selected = tab.id === currentTab.id;
+          const isActive = tab.id === active.id;
 
           return (
             <button
               key={tab.id}
               type="button"
               role="tab"
-              aria-selected={selected}
+              aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "relative shrink-0 pb-4 text-left text-[18px] leading-7 font-medium transition",
-                selected ? "text-foreground" : "text-black/45 hover:text-foreground",
+                "relative pb-[17px] pt-[10px] text-[18px] leading-[1.3] font-medium transition-colors",
+                isActive
+                  ? "text-foreground"
+                  : "text-[rgba(31,31,31,0.48)] hover:text-foreground",
               )}
             >
               {tab.label}
               <span
                 className={cn(
-                  "absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-black transition-opacity",
-                  selected ? "opacity-100" : "opacity-0",
+                  "absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-[#0044ff] transition-opacity",
+                  isActive ? "opacity-100" : "opacity-0",
                 )}
               />
             </button>
@@ -54,50 +56,26 @@ export function IndustryShowcase({ tabs }: IndustryShowcaseProps) {
         })}
       </div>
 
-      <div className="mt-6">
-        <p className="max-w-[44rem] text-sm leading-6 text-muted">
-          {currentTab.description}
-        </p>
-      </div>
-
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-        <article className="rounded-[28px] bg-white p-6 shadow-card sm:p-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-stroke px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
-              {currentTab.lead.caption}
-            </span>
-            <span className="rounded-full bg-panel-muted px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">
-              {currentTab.label}
-            </span>
-          </div>
-          <h3 className="mt-5 text-[28px] leading-[1.08] font-medium tracking-[-0.03em] text-foreground">
-            {currentTab.lead.title}
-          </h3>
-          <p className="mt-4 max-w-[40rem] text-base leading-7 text-muted">
-            {currentTab.lead.description}
-          </p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            {currentTab.lead.bullets.map((bullet) => (
-              <div
-                key={bullet}
-                className="rounded-[22px] bg-panel-muted px-4 py-4 text-sm leading-6 text-foreground"
-              >
-                {bullet}
-              </div>
-            ))}
-          </div>
-        </article>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          {currentTab.cards.map((card) => (
+      <div className="mt-[42px] overflow-hidden">
+        <div
+          key={active.id}
+          className={cn(
+            "hide-scrollbar flex gap-3 overflow-x-auto pb-2 transition duration-300 ease-out lg:overflow-visible lg:pb-0",
+            active.id === tabs[0]?.id && "lg:w-max",
+          )}
+        >
+          {active.cards.map((card) => (
             <article
-              key={card.title}
-              className="rounded-[24px] border border-black/5 bg-white p-6 shadow-card"
+              key={`${active.id}-${card.title}`}
+              className="flex h-[428px] min-w-[320px] flex-col rounded-[20px] bg-panel-muted p-6 sm:min-w-[452px] lg:w-[452px]"
             >
-              <p className="text-[22px] leading-[1.15] font-medium tracking-[-0.03em] text-foreground">
+              <h3 className="max-w-[22ch] text-[20px] leading-[1.1] font-medium tracking-[-0.01em] text-foreground">
                 {card.title}
+              </h3>
+              <p className="mt-[2px] max-w-[409px] text-[20px] leading-[1.1] font-medium tracking-[-0.01em] text-black/30">
+                {card.headline}
               </p>
-              <p className="mt-3 text-sm leading-6 text-muted">
+              <p className="mt-auto max-w-[343px] text-[14px] leading-[1.3] text-muted">
                 {card.description}
               </p>
             </article>

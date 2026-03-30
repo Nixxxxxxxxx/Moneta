@@ -11,53 +11,43 @@ export type LinkItem = {
 
 export type ButtonConfig = LinkItem;
 
-export type HeroHighlight = {
-  label: string;
-  value: string;
-};
-
 export type HeroContent = {
-  eyebrow: string;
   title: string;
   description: string;
-  primaryCta: ButtonConfig;
-  secondaryCta: ButtonConfig;
-  aside: {
-    title: string;
-    description: string;
-    highlights: HeroHighlight[];
-  };
   clientLogos: string[];
+  primaryCta: ButtonConfig;
+};
+
+export type SolutionPoint = {
+  title: string;
+  description?: string;
 };
 
 export type SolutionCard = {
-  eyebrow: string;
   title: string;
   description: string;
-  bullets: string[];
+  points: SolutionPoint[];
   cta: ButtonConfig;
 };
 
-export type IndustryMiniCard = {
+export type IndustryCard = {
   title: string;
+  headline: string;
   description: string;
-};
-
-export type IndustryLeadCard = IndustryMiniCard & {
-  bullets: string[];
-  caption: string;
 };
 
 export type IndustryTab = {
   id: string;
   label: string;
-  description: string;
-  lead: IndustryLeadCard;
-  cards: IndustryMiniCard[];
+  cards: IndustryCard[];
 };
 
-export type CapabilityItem = {
-  meta: string;
+export type CapabilityPrompt = {
+  label: string;
+  active?: boolean;
+};
+
+export type CapabilityCard = {
   title: string;
   description: string;
 };
@@ -70,7 +60,7 @@ export type StatAnimation = {
   format?: "plain" | "space" | "decimal-comma";
 };
 
-export type StatItem = {
+export type ReliabilityStat = {
   value: string;
   label: string;
   animation?: StatAnimation;
@@ -78,19 +68,14 @@ export type StatItem = {
 
 export type ReliabilityContent = {
   title: string;
-  description: string;
   cta: ButtonConfig;
-  stats: StatItem[];
+  stats: ReliabilityStat[];
 };
 
 export type SecurityItem = {
   id: string;
   title: string;
   summary: string;
-  detail: string;
-  points: string[];
-  visualLabel: string;
-  visualSteps: string[];
 };
 
 export type AdvantageCard = {
@@ -98,45 +83,46 @@ export type AdvantageCard = {
   title: string;
   summary: string;
   outcome: string;
-  bullets: string[];
+  visualText: string;
 };
 
 export type TariffRate = {
   value: string;
-  label: string;
+  label?: string;
 };
 
 export type TariffCard = {
   title: string;
-  description: string;
   rates: TariffRate[];
-  footnote?: string;
+  note?: string;
 };
 
-export type ContactChannel = {
+export type FormField = {
+  id: string;
   label: string;
-  value: string;
-  href: string;
-};
-
-export type ContactGroup = {
-  title: string;
-  channels: ContactChannel[];
+  type: "text" | "tel" | "email" | "url";
+  autoComplete: string;
 };
 
 export type ContactSection = {
   title: string;
   description: string;
-  checklist: string[];
-  primaryCta: ButtonConfig;
-  secondaryCta: ButtonConfig;
-  groups: ContactGroup[];
+  fields: FormField[];
+  submitLabel: string;
+  consent: string;
 };
 
-export type FooterGroup = {
+export type FooterColumn = {
   id: string;
   title: string;
   links: LinkItem[];
+};
+
+export type FooterContactGroup = {
+  id: string;
+  label: string;
+  phone: LinkItem;
+  email: LinkItem;
 };
 
 export type LandingContent = {
@@ -155,11 +141,14 @@ export type LandingContent = {
   hero: HeroContent;
   solutionCards: SolutionCard[];
   industryTabs: IndustryTab[];
-  capabilities: CapabilityItem[];
+  capabilityPrompts: CapabilityPrompt[];
+  capabilityCards: CapabilityCard[];
   reliability: ReliabilityContent;
   securityItems: SecurityItem[];
   advantageCards: AdvantageCard[];
   tariffs: TariffCard[];
   contactSection: ContactSection;
-  footerGroups: FooterGroup[];
+  footerTopColumns: FooterColumn[];
+  footerColumns: FooterColumn[];
+  footerContacts: FooterContactGroup[];
 };

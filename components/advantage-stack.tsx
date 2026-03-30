@@ -10,22 +10,22 @@ export function AdvantageStack({ cards }: AdvantageStackProps) {
     <>
       <div className="space-y-6 lg:hidden">
         {cards.map((card, index) => (
-          <Reveal key={card.title} delay={index * 90}>
+          <Reveal key={card.label} delay={index * 80}>
             <AdvantageCard card={card} />
           </Reveal>
         ))}
       </div>
 
       <div className="hidden lg:block">
-        <div className="relative space-y-8">
+        <div className="relative mx-auto w-[1135px] space-y-0">
           {cards.map((card, index) => (
             <div
-              key={card.title}
+              key={card.label}
               className="sticky"
-              style={{ top: `${96 + index * 24}px` }}
+              style={{ top: `${124 + index * 48}px` }}
             >
-              <Reveal delay={index * 80}>
-                <AdvantageCard card={card} />
+              <Reveal delay={index * 70}>
+                <AdvantageCard card={card} desktop />
               </Reveal>
             </div>
           ))}
@@ -35,55 +35,43 @@ export function AdvantageStack({ cards }: AdvantageStackProps) {
   );
 }
 
-function AdvantageCard({ card }: { card: AdvantageCardType }) {
+function AdvantageCard({
+  card,
+  desktop = false,
+}: {
+  card: AdvantageCardType;
+  desktop?: boolean;
+}) {
   return (
-    <article className="overflow-hidden rounded-[30px] bg-white shadow-card">
-      <div className="flex items-center gap-3 bg-[#f7f7f7] px-6 py-4">
-        <span className="inline-flex h-8 w-8 items-center justify-center rounded-[10px] bg-white text-xs font-medium text-foreground">
+    <article className="overflow-hidden rounded-[24px] bg-white shadow-card">
+      <div className="flex h-12 items-center gap-2 bg-[#f7f7f7] px-6">
+        <span className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-[7.5px] bg-white text-[15px] leading-none font-medium text-foreground">
           И
         </span>
-        <p className="text-sm text-foreground">{card.label}</p>
+        <p className="text-[14px] leading-[1.3] text-foreground">{card.label}</p>
       </div>
 
-      <div className="grid gap-8 px-6 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(360px,0.72fr)] lg:px-10">
-        <div>
-          <h3 className="max-w-[20ch] text-[28px] leading-[1.08] font-medium tracking-[-0.03em] text-foreground">
+      <div
+        className={desktop
+          ? "grid h-[531px] grid-cols-[444px_1fr] gap-[186px] px-8 py-9"
+          : "grid gap-8 px-6 py-8"}
+      >
+        <div className="flex flex-col">
+          <h3 className="max-w-[420px] text-[24px] leading-[1.1] font-medium tracking-[-0.01em] text-foreground">
             {card.title}
           </h3>
-          <p className="mt-5 max-w-[34rem] text-base leading-7 text-muted">
+          <p className="mt-4 max-w-[444px] text-[16px] leading-[1.3] text-muted">
             {card.summary}
           </p>
-          <p className="mt-8 max-w-[32rem] text-sm leading-6 text-subtle">
+          <p className="mt-auto max-w-[357px] pt-10 text-[16px] leading-[1.3] text-black/30">
             {card.outcome}
           </p>
         </div>
 
-        <div className="stack-grid rounded-[26px] bg-panel-muted p-4">
-          <div className="rounded-[22px] border border-black/6 bg-white p-5">
-            <div className="grid gap-3">
-              {card.bullets.map((bullet, index) => (
-                <div
-                  key={bullet}
-                  className="flex items-center justify-between gap-4 rounded-2xl bg-panel-muted px-4 py-4"
-                >
-                  <div className="flex items-center gap-3">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-black text-xs font-medium text-white">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="text-sm font-medium text-foreground">
-                      {bullet}
-                    </span>
-                  </div>
-                  <span className="h-2.5 w-2.5 rounded-full bg-black/30" />
-                </div>
-              ))}
-            </div>
-            <div className="mt-6 rounded-2xl border border-dashed border-black/10 px-4 py-4 text-sm leading-6 text-muted">
-              Схема потоков и маршрутов показывается в упрощенном виде, чтобы в
-              v1 сохранить читаемость и при этом дать ощущение живой механики,
-              а не пустой заглушки.
-            </div>
-          </div>
+        <div className="flex min-h-[260px] items-center justify-center rounded-[24px] bg-panel-muted px-10 text-center">
+          <p className="max-w-[404px] text-[24px] leading-[1.1] font-medium tracking-[-0.01em] text-foreground">
+            {card.visualText}
+          </p>
         </div>
       </div>
     </article>

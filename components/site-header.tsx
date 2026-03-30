@@ -4,17 +4,20 @@ import { useEffect, useState } from "react";
 import { ButtonLink } from "@/components/button-link";
 import { CloseIcon, MenuIcon } from "@/components/icons";
 import type { NavItem } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 type SiteHeaderProps = {
   navigation: NavItem[];
   consultationHref: string;
   dashboardHref: string;
+  className?: string;
 };
 
 export function SiteHeader({
   navigation,
   consultationHref,
   dashboardHref,
+  className,
 }: SiteHeaderProps) {
   const [open, setOpen] = useState(false);
 
@@ -31,80 +34,75 @@ export function SiteHeader({
     };
   }, [open]);
 
-  useEffect(() => {
-    if (!open) {
-      return;
-    }
-
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open]);
-
   return (
-    <div className="sticky top-4 z-50 px-4 pt-4 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-[1600px] rounded-full border border-black/6 bg-white/90 px-4 py-3 shadow-card backdrop-blur-xl sm:px-5">
-        <div className="flex items-center gap-3">
-          <a
-            href="#top"
-            className="flex shrink-0 items-center gap-3 rounded-full px-1 py-1 text-foreground"
-          >
-            <span className="text-[21px] leading-none font-medium tracking-[-0.05em]">
-              монета
-            </span>
-            <span className="h-7 w-1 rounded-full bg-[#f9a000]" />
-          </a>
+    <div className={cn("relative", className)}>
+      <div className="flex items-center gap-6">
+        <a
+          href="#top"
+          className="flex h-12 w-[128px] shrink-0 items-center justify-between overflow-hidden"
+          aria-label="Монета"
+        >
+          <span className="text-[24px] leading-none font-semibold tracking-[-0.08em] text-foreground">
+            монета
+          </span>
+          <span className="h-full w-[6px] rounded-full bg-[#f9a000]" />
+        </a>
 
-          <nav className="ml-4 hidden items-center gap-6 lg:flex">
-            {navigation.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                className="text-sm text-foreground transition hover:text-black/60"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="ml-auto hidden items-center gap-2 sm:flex">
-            <ButtonLink href={consultationHref} variant="ghost" size="md">
-              Консультация
-            </ButtonLink>
-            <ButtonLink href={dashboardHref} variant="secondary" size="md" showIcon>
-              Личный кабинет
-            </ButtonLink>
-          </div>
-
-          <div className="ml-auto flex items-center gap-2 sm:hidden">
-            <ButtonLink href={consultationHref} variant="primary" size="sm">
-              Связаться
-            </ButtonLink>
-            <button
-              type="button"
-              aria-label={open ? "Закрыть меню" : "Открыть меню"}
-              aria-expanded={open}
-              onClick={() => setOpen((current) => !current)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/8 bg-white text-foreground transition hover:bg-black/4"
+        <nav className="hidden items-center gap-[24px] lg:flex">
+          {navigation.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className="text-[14px] leading-[1.3] font-medium text-foreground transition hover:opacity-60"
             >
-              {open ? (
-                <CloseIcon className="h-5 w-5" />
-              ) : (
-                <MenuIcon className="h-5 w-5" />
-              )}
-            </button>
-          </div>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="ml-auto hidden items-center gap-3 lg:flex">
+          <ButtonLink
+            href={consultationHref}
+            variant="ghost"
+            size="md"
+            className="w-[165px]"
+          >
+            Консультация
+          </ButtonLink>
+          <ButtonLink
+            href={dashboardHref}
+            variant="secondary"
+            size="md"
+            className="w-[214px]"
+            showIcon
+          >
+            Личный кабинет
+          </ButtonLink>
+        </div>
+
+        <div className="ml-auto flex items-center gap-2 lg:hidden">
+          <ButtonLink href={consultationHref} variant="primary" size="sm">
+            Связаться
+          </ButtonLink>
+          <button
+            type="button"
+            aria-label={open ? "Закрыть меню" : "Открыть меню"}
+            aria-expanded={open}
+            onClick={() => setOpen((current) => !current)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/8 bg-white text-foreground transition hover:bg-black/4"
+          >
+            {open ? (
+              <CloseIcon className="h-5 w-5" />
+            ) : (
+              <MenuIcon className="h-5 w-5" />
+            )}
+          </button>
         </div>
       </div>
 
       {open ? (
-        <div className="mx-auto mt-3 max-w-[1600px] rounded-[28px] border border-black/8 bg-white p-5 shadow-soft sm:hidden">
-          <nav className="space-y-2">
+        <div className="mt-4 rounded-[24px] bg-white p-4 shadow-soft lg:hidden">
+          <nav className="space-y-1">
             {navigation.map((item) => (
               <a
                 key={item.label}
@@ -116,18 +114,20 @@ export function SiteHeader({
               </a>
             ))}
           </nav>
-          <div className="mt-5 grid gap-2">
+          <div className="mt-3 grid gap-2">
             <ButtonLink
               href={consultationHref}
-              variant="secondary"
-              className="w-full"
+              variant="ghost"
+              size="sm"
+              className="w-full border border-black/8"
             >
               Консультация
             </ButtonLink>
             <ButtonLink
               href={dashboardHref}
-              variant="ghost"
-              className="w-full border border-black/8"
+              variant="secondary"
+              size="sm"
+              className="w-full"
               showIcon
             >
               Личный кабинет
