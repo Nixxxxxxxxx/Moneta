@@ -23,6 +23,8 @@
 # misc
 .DS_Store
 *.pem
+.tools
+/moneta-app
 
 # debug
 npm-debug.log*
